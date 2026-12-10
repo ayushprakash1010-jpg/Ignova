@@ -13,11 +13,11 @@ export default function Footer() {
           
           {/* Column 1: Brand & Mandate */}
           <div className="lg:col-span-5 pr-0 lg:pr-8">
-            <Link href="/" className="inline-block mb-4" aria-label="IGNOVA Homepage">
+            <Link href="/" className="inline-block mb-4" aria-label="IGNOVA Consulting Homepage">
               <div className="relative h-10 sm:h-11 w-36 sm:w-40">
                 <Image
                   src="/images/ignova-logo.png"
-                  alt="IGNOVA Logo"
+                  alt="IGNOVA Consulting Logo"
                   fill
                   sizes="160px"
                   className="object-contain object-left"
@@ -28,7 +28,7 @@ export default function Footer() {
               Talent acquisition &middot; Talent development &middot; Growth &amp; transformation
             </p>
             <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed mt-2.5 max-w-md">
-              Connecting people to business execution from shop floor to boardroom.
+              IGNOVA Consulting connects people to business execution from shop floor to boardroom.
             </p>
           </div>
 

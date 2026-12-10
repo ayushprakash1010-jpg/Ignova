@@ -64,11 +64,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center group py-0.5" aria-label="IGNOVA Homepage">
+          <Link href="/" className="flex items-center group py-0.5" aria-label="IGNOVA Consulting Homepage">
             <div className="relative h-10 sm:h-11 md:h-12 w-32 sm:w-40 md:w-44 transition-transform duration-200 group-hover:scale-[1.02]">
               <Image
                 src="/images/ignova-logo.png"
-                alt="IGNOVA Logo"
+                alt="IGNOVA Consulting & Academy"
                 fill
                 sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, 176px"
                 priority

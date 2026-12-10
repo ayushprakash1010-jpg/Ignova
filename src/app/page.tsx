@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, CheckCircle2, ShieldCheck, Factory, Truck } from "lucide-react";
 import ClientLogos from "@/components/ui/ClientLogos";
 import PracticeHeroVisual from "@/components/ui/PracticeHeroVisual";
 import { Reveal, AnimatedNumber } from "@/components/ui/MotionPrimitives";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const PERFORMANCE_STEPS = [
   {

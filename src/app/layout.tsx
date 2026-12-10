@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import { COMPANY, SITE_URL } from "@/lib/constants";
+import { BRAND_KEYWORDS, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,21 +32,22 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "IGNOVA Consulting & Academy | Architect. Activate. Accelerate.",
-    template: "%s | IGNOVA",
+    template: "%s | IGNOVA Consulting",
   },
   description:
-    "Three capabilities. One partner. Connecting people to business execution through talent acquisition, talent development, and growth & transformation.",
-  keywords: [
-    "IGNOVA",
-    "consulting",
-    "academy",
-    "talent acquisition",
-    "talent development",
-    "industrial consulting",
-    "leadership development",
-    "executive search",
-    "operational improvement",
-  ],
+    "IGNOVA Consulting & Academy — Three capabilities under one partner: talent acquisition, talent development, and industrial growth & transformation.",
+  keywords: BRAND_KEYWORDS,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -58,16 +60,9 @@ export const metadata: Metadata = {
     description:
       "Three capabilities. One partner. Connecting people to business execution.",
     url: SITE_URL,
-    siteName: "IGNOVA Consulting & Academy",
-    images: [
-      {
-        url: "/images/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "IGNOVA Consulting & Academy",
-      },
-    ],
-    locale: "en_US",
+    siteName: COMPANY.fullName,
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
@@ -75,7 +70,7 @@ export const metadata: Metadata = {
     title: "IGNOVA Consulting & Academy",
     description:
       "Three capabilities. One partner. Connecting people to business execution.",
-    images: ["/images/og-image.png"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -83,19 +78,30 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${SITE_URL}/#organization`,
-      "name": "IGNOVA Consulting & Academy",
+      "name": COMPANY.fullName,
+      "alternateName": ["IGNOVA", "Ignova Consulting", "IGNOVA Consulting"],
       "url": SITE_URL,
       "logo": `${SITE_URL}/images/ignova-logo.png`,
+      "image": `${SITE_URL}/images/og-image.png`,
       "email": COMPANY.email,
-      "telephone": "+91 99715 24733",
+      "telephone": COMPANY.phone,
+      "areaServed": "IN",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "L14C, Orchard Smartworld, Sector 61",
         "addressLocality": "Gurugram",
         "addressRegion": "Haryana",
         "addressCountry": "IN"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": COMPANY.phone,
+        "email": COMPANY.email,
+        "contactType": "customer service",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Hindi"]
       },
       "description":
         "Three capabilities under one trusted partner. Connecting people to business execution through industrial depth, strategic search, and workforce transformation.",
@@ -111,7 +117,9 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       "url": SITE_URL,
-      "name": "IGNOVA Consulting & Academy",
+      "name": COMPANY.fullName,
+      "alternateName": ["IGNOVA", "Ignova Consulting", "IGNOVA Consulting"],
+      "inLanguage": "en-IN",
       "publisher": {
         "@id": `${SITE_URL}/#organization`
       }
