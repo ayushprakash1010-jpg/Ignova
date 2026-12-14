@@ -3,9 +3,9 @@ export const SITE_URL = "https://www.ignovaconsulting.com";
 export const COMPANY = {
   name: "IGNOVA",
   fullName: "IGNOVA Consulting & Academy",
-  tagline: "Architect. Activate. Accelerate.",
+  tagline: "Enabling Execution & Impact.",
   description:
-    "Three capabilities. One partner. Connecting people to business execution.",
+    "Talent acquisition, talent development, and growth & transformation under one trusted partner.",
   email: "info@ignovaconsulting.com",
   phone: "+91 99715 24733",
   phoneRaw: "+919971524733",

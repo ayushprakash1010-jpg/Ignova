@@ -28,14 +28,15 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const DEFAULT_TITLE = `${COMPANY.fullName} | ${COMPANY.tagline.replace(/\.$/, "")}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "IGNOVA Consulting & Academy | Architect. Activate. Accelerate.",
+    default: DEFAULT_TITLE,
     template: "%s | IGNOVA Consulting",
   },
-  description:
-    "IGNOVA Consulting & Academy — Three capabilities under one partner: talent acquisition, talent development, and industrial growth & transformation.",
+  description: COMPANY.description,
   keywords: BRAND_KEYWORDS,
   robots: {
     index: true,
@@ -56,9 +57,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "IGNOVA Consulting & Academy | Architect. Activate. Accelerate.",
-    description:
-      "Three capabilities. One partner. Connecting people to business execution.",
+    title: DEFAULT_TITLE,
+    description: COMPANY.description,
     url: SITE_URL,
     siteName: COMPANY.fullName,
     images: [DEFAULT_OG_IMAGE],
@@ -67,9 +67,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "IGNOVA Consulting & Academy",
-    description:
-      "Three capabilities. One partner. Connecting people to business execution.",
+    title: DEFAULT_TITLE,
+    description: COMPANY.description,
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -84,7 +83,7 @@ const jsonLd = {
       "alternateName": ["IGNOVA", "Ignova Consulting", "IGNOVA Consulting"],
       "url": SITE_URL,
       "logo": `${SITE_URL}/images/ignova-logo.png`,
-      "image": `${SITE_URL}/images/og-image.png`,
+      "image": `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
       "email": COMPANY.email,
       "telephone": COMPANY.phone,
       "areaServed": "IN",
@@ -104,7 +103,7 @@ const jsonLd = {
         "availableLanguage": ["English", "Hindi"]
       },
       "description":
-        "Three capabilities under one trusted partner. Connecting people to business execution through industrial depth, strategic search, and workforce transformation.",
+        `${COMPANY.description} Connecting shop floor to boardroom.`,
       "knowsAbout": [
         "Workforce Capability Transformation",
         "Strategic Talent Advisory & Search",

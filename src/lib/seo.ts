@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { COMPANY, SITE_URL } from "@/lib/constants";
 
 export const DEFAULT_OG_IMAGE = {
-  url: "/images/og-image.png",
+  url: "/images/og-image-v2.jpg",
   width: 1200,
   height: 630,
-  alt: COMPANY.fullName,
+  type: "image/jpeg",
+  alt: `${COMPANY.fullName} — ${COMPANY.tagline}`,
 };
 
 export const BRAND_KEYWORDS = [
